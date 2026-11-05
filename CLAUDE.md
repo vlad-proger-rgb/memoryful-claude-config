@@ -43,6 +43,10 @@ docker exec memoryful-redis-local redis-cli -a dev_redis_password --no-auth-warn
 
 ## Rules
 
+- **All three repos are public, history included.** No real secret, user data or production
+  detail in any committed file — code, tests, `.claude/`, commit messages. Known defects go
+  to TickTick, not committed docs: a tidy list of unfixed issues in a live service is a
+  roadmap for the wrong reader. Machine-local details belong in `.claude/local-context.md`.
 - **Commit only when asked.** I read the whole diff first. When I do ask, write the message
   and commit yourself; don't hand it back for me to paste.
 - **Work lands on `dev`, never `main`.** Check the branch before committing — a commit that
@@ -50,6 +54,9 @@ docker exec memoryful-redis-local redis-cli -a dev_redis_password --no-auth-warn
 - **No comments by default.** Comment only WHY, never WHAT: 1 line by default, max 3. If
   code needs a comment to explain why it is unusual, refactor it first. Rationale belongs in
   the commit message, TODOs in TickTick. Full rules: `comments-policy` skill.
+- **Security-sensitive work follows the `security-engineering` skill** — auth, sessions,
+  tokens, secrets, personal data, logging, API and database access, security tests. It holds
+  the never-log rules and requires checking primary docs (OWASP first) before deciding.
 - **American English everywhere** — `color`, `initialize`, `behavior`, `canceled`. Exception:
   names a library or spec owns, like `settings_customise_sources` and `aria-labelledby`;
   "correcting" those breaks the binding.
