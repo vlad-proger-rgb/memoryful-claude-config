@@ -65,10 +65,9 @@ docker exec memoryful-redis-local redis-cli -a dev_redis_password --no-auth-warn
 - **Finished work goes in a TickTick *comment*, never over the task body.** The body is the
   brief, and a completion report written over it destroys what made the task worth keeping.
   Same when the body turns out to be *wrong*: correct it in a comment, so the correction
-  reads as one. Keep it to a few lines — what changed, and what would bite the next person;
-  the diff holds the detail. The 1024-char cap truncates silently, but it's a backstop, not
-  a target: a comment trimmed to fit was already too long.
-- **Search the board before work that has no task link.** Follow-ups that grew out of
+  reads as one. Keep it to a few lines — what changed and why it broke; the diff holds the
+  detail. The 1024-char cap truncates silently, but it's a backstop, not a target: a comment
+  trimmed to fit was already too long.- **Search the board before work that has no task link.** Follow-ups that grew out of
   feedback often already have a task: run `search_task` with a few keywords at the plan
   step, and ship against the match so its comment and completion happen in the same pass.
 - **Never *change* anything in production.** No `docker-compose.vm.yml`, no

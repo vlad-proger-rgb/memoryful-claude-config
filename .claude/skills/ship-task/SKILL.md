@@ -117,11 +117,19 @@ Read the full diff before the maintainer does, and cut:
   "while I was here" edits.
 
 The rule of thumb for the whole handoff: **the commit says what changed, the TickTick comment
-says why it broke and what to watch.** Applied here, it keeps both short later.
+says why it broke.** Applied here, it keeps both short later.
 
 ## 7. Hand over — blocking
 
 Say what changed and what was verified, in a few lines. Then wait.
+
+**Anything left to watch gets a live home here.** List each leftover with where it should
+go, and let the maintainer pick:
+
+- small and in the same area — fix it in this change
+- real work — a task of its own (`capture-task` skill), done next or left on the board
+- a standing gotcha with nothing to fix — a `CLAUDE.md` line or a project memory
+- not worth keeping — say so, and drop it
 
 The maintainer reviews the diff and tests on a real phone, which catches things the embedded
 browser does not. Feedback comes back to **step 4** — fix and re-verify. Don't re-plan and
@@ -146,14 +154,12 @@ board and the history, so it leads:
 ```
 a8745db — <what changed, a line or two>
 
-<what would bite the next person, if anything>
+<why it broke, or where the body was wrong, if either is worth a line>
 ```
 
 Two repos means both shas, labeled.
 
-A non-obvious discovery from the task — a gotcha, a constraint, a decision — lands in exactly one
-durable place before the task closes: a `CLAUDE.md` line, a project memory, or this comment. If
-it is not worth keeping, say so to the maintainer; never leave it only in the session.
+A follow-up task filed at step 7 is named here by its title, so the trail connects.
 
 Keep it to a few lines. The diff holds the detail; this holds what the diff can't say. Don't
 write "not pushed yet" or any other state claim — it is wrong within the day and nobody
