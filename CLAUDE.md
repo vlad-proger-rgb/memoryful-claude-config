@@ -62,14 +62,10 @@ docker exec memoryful-redis-local redis-cli -a dev_redis_password --no-auth-warn
   "correcting" those breaks the binding.
 - **Mobile counts as much as desktop.** Check every visual change at phone width; anything
   that only misbehaves there is tagged `mobile` on the board.
-- **Finished work goes in a TickTick *comment*, never over the task body.** The body is the
-  brief, and a completion report written over it destroys what made the task worth keeping.
-  Same when the body turns out to be *wrong*: correct it in a comment, so the correction
-  reads as one. Keep it to a few lines — what changed and why it broke; the diff holds the
-  detail. The 1024-char cap truncates silently, but it's a backstop, not a target: a comment
-  trimmed to fit was already too long.- **Search the board before work that has no task link.** Follow-ups that grew out of
+- **Search the board before work that has no task link.** Follow-ups that grew out of
   feedback often already have a task: run `search_task` with a few keywords at the plan
-  step, and ship against the match so its comment and completion happen in the same pass.
+  step, and ship against the match with `ship-task` so its comment and completion happen in
+  the same pass.
 - **Never *change* anything in production.** No `docker-compose.vm.yml`, no
   `deploy-app.sh`, no deploying, nothing that writes. A hook blocks these; don't work around
   it. Local work runs against a *restored copy* of prod data.
