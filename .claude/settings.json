@@ -52,7 +52,6 @@
       "Read(./memoryful-backend/scripts/python/.env)",
       "Read(./**/*.pem)",
       "Read(./**/*.key)",
-      "Edit(./memoryful-backend/alembic/versions/**)",
       "Bash(git push --force:*)",
       "Bash(git reset --hard:*)",
       "Bash(rm -rf:*)"
