@@ -54,6 +54,11 @@ docker exec memoryful-redis-local redis-cli -a dev_redis_password --no-auth-warn
 - **No comments by default.** Comment only WHY, never WHAT: 1 line by default, max 3. If
   code needs a comment to explain why it is unusual, refactor it first. Rationale belongs in
   the commit message, TODOs in TickTick. Full rules: `comments-policy` skill.
+- **No tests by default.** Prove a change by running it: `/verify`, the browser, the API. A
+  new test needs a reason in the plan — it guards something that would break silently and
+  that running the app wouldn't show: a wire contract, a rule with edge cases, tenancy. Test
+  behavior through the public surface, never internals. Security work is the exception: the
+  `security-engineering` skill requires regression tests.
 - **Security-sensitive work follows the `security-engineering` skill** — auth, sessions,
   tokens, secrets, personal data, logging, API and database access, security tests. It holds
   the never-log rules and requires checking primary docs (OWASP first) before deciding.
