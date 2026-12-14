@@ -74,16 +74,6 @@
             "timeout": 10
           }
         ]
-      },
-      {
-        "matcher": "mcp__ticktick__(create_task|batch_add_tasks)",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py=$(command -v python || command -v python3) || { echo 'ticktick_scope: no python or python3 on PATH' >&2; exit 2; }; \"$py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/ticktick_scope.py\"",
-            "timeout": 10
-          }
-        ]
       }
     ],
     "PostToolUse": [

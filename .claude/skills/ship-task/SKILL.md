@@ -52,6 +52,7 @@ No rationale, no alternatives, no restating the task. Then **stop and wait for a
 
 If the task turns out to be two or three unrelated features, say so here and propose the
 split, before any code exists.
+If the parts depend on each other, make it an epic (`capture-task` skill, *Epics*).
 
 ## 4. Implement
 
