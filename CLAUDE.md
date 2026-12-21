@@ -92,9 +92,12 @@ docker exec memoryful-redis-local redis-cli -a dev_redis_password --no-auth-warn
 `type(scope): summary` — imperative, lowercase after the colon, no trailing period, under
 ~72 chars. Scope is the area touched, not the file.
 
-Body only when the summary isn't enough: a blank line, then `- ` bullets, one per distinct
-change, saying *what changed and why*, never restating the diff. No body is the common case.
-Without the blank line git folds the bullets into the subject.
+Body only when the summary isn't enough: a blank line, then `- ` bullets saying *what
+changed and why*, never restating the diff. No body is the common case. Without the blank
+line git folds the bullets into the subject.
+
+Each bullet is one point on one short line. A bullet that joins two points with "and", or
+needs a second line, becomes two bullets — more short bullets beat fewer long ones.
 
 ```
 fix(cache): clear day namespaces when a tag is mutated
@@ -103,10 +106,10 @@ fix(cache): clear day namespaces when a tag is mutated
 ```
 ci(deploy): fail the deploy when the app never answers
 
-- Poll the root route from inside the app container after recreating it, and
-  exit non-zero with the log tail if it never responds
-- A broken migration leaves uvicorn unstarted and the container gone, which
-  previously still reported a successful deploy
+- Poll the root route from inside the app container after recreating it
+- Exit non-zero with the log tail if it never responds
+- A broken migration used to leave the container gone
+- That deploy still reported success
 ```
 
 A bullet claims what the commit *does*: "Eliminate the broken migration" is wrong for a
@@ -116,7 +119,7 @@ changed, the app didn't.
 **One feature, one commit** — a working, revertable increment. Don't split a migration from
 the model change that motivated it. Split only when a feature is genuinely large, along
 boundaries that each stand alone. The other extreme is worse: if the body needs more than
-~6 bullets, or the bullets are unrelated, that's two or three features wearing a trenchcoat.
+~8 bullets, or the bullets are unrelated, that's two or three features wearing a trenchcoat.
 
 Both repos commit in the same pass when a change spans them, with mirrored messages.
 
