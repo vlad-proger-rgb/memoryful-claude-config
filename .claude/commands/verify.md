@@ -18,9 +18,7 @@ quietly meaning "most of CI".
   and a verification pass must not do that.
 - `docker exec memoryful-app-local mypy` — strict mode: `disallow_untyped_defs`,
   `warn_return_any`, `warn_unreachable` are all on. Covers `app` and `mcp_server`.
-- `docker exec memoryful-app-local pytest app/tests` — the core suite. Three tests are
-  marked `xfail(strict=True)`, so an unexpected *pass* counts as a failure: it means a known
-  bug got fixed and its marker needs removing as part of that fix.
+- `docker exec memoryful-app-local pytest app/tests` — the core suite.
 - `docker exec memoryful-mcp-local pytest mcp_server/tests` — **the path is required.**
   Bare `pytest` also collects `app/tests`, which imports settings and needs the DB and the
   full environment the mcp container deliberately does not carry, so it dies at collection
